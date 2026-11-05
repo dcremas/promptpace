@@ -5,19 +5,19 @@
 - **Live** at https://typing.dustincremascoli.com on the EC2 box (systemd `promptpace`, 2 uvicorn
   workers on a unix socket, PostgreSQL `promptpace` database, Let's Encrypt HTTPS). See
   "Deploy checklist" below for what was done on the server.
-- **Tests**: 50 pass (needs local Postgres), ruff and `node --check` are clean.
+- **Tests**: 50 pass (needs a Postgres test database), ruff and `node --check` are clean.
 - **Git**: `main` is pushed to the public repo github.com/dcremas/promptpace. Keep host IPs, key
   paths and passwords out of it.
 - **Footer row is eight links** (Main site, Data Viz, SQL Explorer, Weather API, Football SQL,
   Play Explorer, PromptPace, Recipes), matching `ec2-nginx/prosite_flask/content.py` SITES. Merged,
   pushed and deployed on every estate site (2026-09-30).
-- The local dev DB is Postgres `promptpace` (Homebrew); `data/promptpace.db` is the old SQLite
+- The development DB is Postgres `promptpace`; `data/promptpace.db` is the old SQLite
   file and can be deleted.
 
 ### How to resume
 
 ```bash
-cd ~/projects/typing
+cd typing
 .venv/bin/uvicorn app.main:app --reload     # open http://127.0.0.1:8000
 .venv/bin/pytest                            # expect 50 passed
 ```
@@ -131,7 +131,7 @@ A trial with 30 common typos and about 200 words of clean prompt text:
 ## Next-step ideas (roughly by value)
 
 1. **Deploy to EC2** (checklist below) and do a real manual typing session there.
-2. `uv sync` locally to create and commit `uv.lock`.
+2. `uv sync` in a checkout to create and commit `uv.lock`.
 3. Trends view: overall, burst, and accuracy over the last N sessions (a line chart; follow the
    dataviz skill).
 4. A custom-task option ("write your own prompt") and more tasks in `app/prompts.py`.
@@ -193,8 +193,8 @@ Full commands are in README.md, "Deploy to EC2 behind nginx".
 
 ## Environment snapshot (versions verified working)
 
-- macOS (Darwin 25.6), zsh, Python 3.14.7 (pyenv), Node available (used only for `node --check`)
-- PostgreSQL 18.6 (Homebrew) locally, databases `promptpace` and `promptpace_test`
+- Development: Python 3.14.7, Node available (used only for `node --check`)
+- PostgreSQL 18.6 in development, databases `promptpace` and `promptpace_test`
 - psycopg 3.3.6 (binary, libpq 18) · psycopg-pool 3.3.3
 - fastapi 0.142.2 · starlette 1.7.0 · pydantic 2.13.5 · uvicorn 0.54.0 (uvloop 0.22.1,
   httptools 0.8.0, watchfiles 1.3.0, websockets 17.1) · symspellpy 6.10.0

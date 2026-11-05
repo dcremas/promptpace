@@ -47,7 +47,7 @@ deploy/        nginx site + systemd unit
 tests/
 ```
 
-## Run locally
+## Run it for development
 
 With [uv](https://docs.astral.sh/uv/) (recommended):
 
@@ -64,7 +64,7 @@ python3.14 -m venv .venv
 .venv/bin/uvicorn app.main:app --reload
 ```
 
-It needs a local PostgreSQL with two databases, one for the app and a scratch one the tests wipe:
+It needs PostgreSQL with two databases, one for the app and a scratch one the tests wipe:
 
 ```bash
 createdb promptpace
